@@ -1,0 +1,24 @@
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Secrets (never commit real env files)
+.env
+.env.*
+!.env.example
+
+# Generated outputs & reference docs
+*.docx
+nda_review_report.md
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

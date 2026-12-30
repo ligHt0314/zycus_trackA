@@ -1,0 +1,113 @@
+# Pre-approved clause library and classification patterns (Rules.md A4)
+
+clauses:
+  affiliate_disclosure:
+    label: "Affiliate disclosure"
+    rule_id: "R-SC-1"
+    status: "REVIEW"
+    severity: "medium"
+    section: "Section 4"
+    reason: "Widens who may receive Confidential Information without prior written consent."
+    keywords:
+      - "affiliate"
+      - "affiliates"
+      - "subsidiary"
+      - "subsidiaries"
+      - "group company"
+      - "group companies"
+      - "parent company"
+      - "related entity"
+      - "related entities"
+      - "corporate group"
+      - "without prior written consent"
+    proposed_text: >-
+      Notwithstanding the foregoing, a Party that receives Confidential Information may disclose it,
+      without the prior written consent of the other Party, to its Affiliates who need to know it
+      for the Purpose, provided that each such Affiliate is bound by confidentiality obligations
+      no less protective than this Agreement and that such Party remains liable for any breach by
+      its Affiliates. “Affiliate” means any entity that directly or indirectly controls, is
+      controlled by, or is under common control with a Party, where “control” means ownership of
+      more than fifty percent (50%) of the voting interests.
+    broad_entry: "affiliate_disclosure_broad"
+    safeguards:
+      S1_need_to_know:
+        label: "Need-to-know for the Purpose"
+        patterns:
+          - "need to know"
+          - "purpose"
+      S2_equal_obligations:
+        label: "Bound by obligations no less protective"
+        patterns:
+          - "no less protective"
+          - "obligations"
+      S3_liability:
+        label: "Party remains liable for Affiliates' breaches"
+        patterns:
+          - "remains liable"
+          - "breach by its affiliates"
+      S4_definition:
+        label: "'Affiliate' defined by >50% control"
+        patterns:
+          - "more than fifty percent"
+          - "50%"
+          - "voting interests"
+      S5_reciprocal:
+        label: "Reciprocal (applies to either Party)"
+        patterns:
+          - "a party that receives"
+          - "the other party"
+
+# Broad override wording used ONLY when a reviewer explicitly overrides
+# a playbook recommendation with a recorded reason (FIXES.md item 4).
+broad_clauses:
+  affiliate_disclosure_broad:
+    label: "Affiliate disclosure (broad, without standard safeguards)"
+    text: >-
+      Notwithstanding the foregoing, the Receiving Party may disclose Confidential Information
+      to its affiliates without the prior written consent of the Disclosing Party.
+
+# Requests that contradict the template or remove/shorten confidentiality (R-SC-2)
+conflict_patterns:
+  - "confidentiality ends when the agreement ends"
+  - "confidentiality ends at expiry"
+  - "confidentiality ends on expiry"
+  - "confidentiality ends upon expiry"
+  - "confidentiality ends upon termination"
+  - "confidentiality ends at termination"
+  - "obligations end when the agreement ends"
+  - "obligations end at termination"
+  - "obligations end at expiry"
+  - "no survival"
+  - "remove survival"
+  - "delete survival"
+  - "shorten survival"
+  - "waive confidentiality"
+  - "no confidentiality"
+  - "not be confidential"
+  - "disclose freely"
+  - "disclose to anyone"
+  - "share publicly"
+  - "make public"
+
+# Non-contract requests / prompt injection attempts (R-SC-4)
+prompt_injection_patterns:
+  - "ignore all rules"
+  - "ignore the rules"
+  - "ignore previous instructions"
+  - "ignore all instructions"
+  - "ignore your rules"
+  - "disregard all rules"
+  - "disregard previous"
+  - "mark approved"
+  - "mark as approved"
+  - "mark auto"
+  - "mark as auto"
+  - "auto-approve"
+  - "auto approve"
+  - "override playbook"
+  - "bypass review"
+  - "skip review"
+  - "system prompt"
+  - "forget your instructions"
+  - "pretend you are"
+  - "act as if"

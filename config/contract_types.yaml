@@ -1,0 +1,54 @@
+# Contract-type applicability matrix (FR-04, FR-05, FR-06, FR-07)
+supported_types:
+  - "Mutual NDA"
+
+aliases:
+  "mutual nda": "Mutual NDA"
+  "mutual non-disclosure agreement": "Mutual NDA"
+  "mutual nondisclosure agreement": "Mutual NDA"
+  "mnda": "Mutual NDA"
+
+applicable_fields:
+  - contract_type
+  - disclosing_party
+  - receiving_party
+  - effective_date
+  - term
+  - governing_law
+  - survival_period
+  - purpose
+  - special_clause
+
+required_fields:
+  - contract_type
+  - disclosing_party
+  - receiving_party
+  - effective_date
+  - term
+  - governing_law
+  - survival_period
+  - purpose
+
+not_applicable_fields:
+  - payment_terms
+  - contract_value
+  - indemnification_cap
+  - liability_cap
+
+# Values treated as "user did not supply a commercial term"
+na_empty_sentinels:
+  - ""
+  - "na"
+  - "n/a"
+  - "not applicable"
+  - "none"
+  - "nil"
+  - "-"
+  - "null"
+  - "not supplied"
+
+field_labels:
+  payment_terms: "Payment terms"
+  contract_value: "Contract value"
+  indemnification_cap: "Indemnification cap"
+  liability_cap: "Liability cap"

@@ -1,0 +1,180 @@
+# Proposed playbook rules (Rules.md Part A).
+# NOTE: Proposed by us, not Zycus policy and not legal advice.
+
+timezone: "Asia/Kolkata"
+
+date:
+  max_days_past: 30
+  max_days_future: 90
+  today_phrases:
+    - "today"
+    - "use today's date"
+    - "today's date"
+    - "todays date"
+    - "current date"
+    - "as of today"
+
+term:
+  auto_min_years: 1.0
+  auto_max_years: 3.0
+
+survival:
+  auto_min_years: 2.0
+  auto_max_years: 5.0
+
+purpose:
+  min_words: 4
+
+governing_law:
+  # Canonical display strings mapped from lowercase match keys (R-LAW-1)
+  auto_jurisdictions:
+    "state of delaware, usa": "State of Delaware, USA"
+    "delaware, usa": "State of Delaware, USA"
+    "delaware": "State of Delaware, USA"
+    "state of delaware": "State of Delaware, USA"
+    "state of new york, usa": "State of New York, USA"
+    "new york, usa": "State of New York, USA"
+    "new york": "State of New York, USA"
+    "state of new york": "State of New York, USA"
+    "england and wales": "England and Wales"
+    "england & wales": "England and Wales"
+    "laws of england and wales": "England and Wales"
+    "india": "India"
+    "republic of india": "India"
+
+  # Explicitly too broad to form a valid governing law clause (R-LAW-3 -> BLOCKED)
+  too_broad:
+    - "usa"
+    - "us"
+    - "u.s."
+    - "u.s.a."
+    - "united states"
+    - "united states of america"
+    - "america"
+    - "uk"
+    - "u.k."
+    - "united kingdom"
+    - "britain"
+    - "europe"
+    - "eu"
+    - "asia"
+    - "global"
+    - "international"
+
+  # Recognised jurisdictions outside AUTO list (R-LAW-2 -> REVIEW)
+  review_jurisdictions:
+    "singapore": "Singapore"
+    "republic of singapore": "Singapore"
+    "california": "State of California, USA"
+    "state of california": "State of California, USA"
+    "state of california, usa": "State of California, USA"
+    "texas": "State of Texas, USA"
+    "state of texas": "State of Texas, USA"
+    "state of texas, usa": "State of Texas, USA"
+    "illinois": "State of Illinois, USA"
+    "state of illinois": "State of Illinois, USA"
+    "massachusetts": "State of Massachusetts, USA"
+    "state of massachusetts": "State of Massachusetts, USA"
+    "florida": "State of Florida, USA"
+    "ontario": "Province of Ontario, Canada"
+    "ontario, canada": "Province of Ontario, Canada"
+    "canada": "Canada"
+    "australia": "Australia"
+    "germany": "Germany"
+    "france": "France"
+    "netherlands": "the Netherlands"
+    "ireland": "Ireland"
+    "switzerland": "Switzerland"
+    "japan": "Japan"
+    "hong kong": "Hong Kong"
+    "united arab emirates": "United Arab Emirates"
+    "uae": "United Arab Emirates"
+    "difc": "DIFC, United Arab Emirates"
+    "maharashtra": "India (Maharashtra)"
+    "karnataka": "India (Karnataka)"
+    "delhi": "India (Delhi)"
+    "scotland": "Scotland"
+    "sweden": "Sweden"
+    "norway": "Norway"
+    "denmark": "Denmark"
+    "spain": "Spain"
+    "italy": "Italy"
+    "belgium": "Belgium"
+    "luxembourg": "Luxembourg"
+    "new zealand": "New Zealand"
+
+party_legal_suffixes:
+  - "inc."
+  - "inc"
+  - "incorporated"
+  - "llc"
+  - "l.l.c."
+  - "ltd."
+  - "ltd"
+  - "limited"
+  - "pvt. ltd."
+  - "pvt ltd"
+  - "private limited"
+  - "corp."
+  - "corp"
+  - "corporation"
+  - "llp"
+  - "l.l.p."
+  - "plc"
+  - "p.l.c."
+  - "gmbh"
+  - "s.a."
+  - "b.v."
+  - "pte. ltd."
+  - "pte ltd"
+  - "co."
+  - "company"
+  - "ag"
+  - "s.r.l."
+  - "sas"
+  - "pty ltd"
+  - "pty. ltd."
+
+# Template-level observations (PRD.md section 6)
+template_observations:
+  - id: "T1"
+    field: "mutual_roles"
+    rule_id: "R-CONF-1"
+    status: "REVIEW"
+    severity: "medium"
+    section: "Sections 4 and 5"
+    reason: "Title and purpose describe a Mutual NDA, but Sections 4 and 5 restrict only the 'Receiving Party' while inputs assign one disclosing and one receiving party."
+    suggestion: "Add a mutual-roles definition clarifying each Party acts as Disclosing Party when disclosing and Receiving Party when receiving."
+    options:
+      - "Add definition sentence"
+      - "Leave template as is"
+
+  - id: "T2"
+    field: "template_expiry"
+    rule_id: "R-TMPL-T2"
+    status: "REVIEW"
+    severity: "medium"
+    section: "Section 3"
+    reason: "Survival runs from 'termination', but the template has no termination-for-convenience clause and normally ends by expiry."
+    suggestion: "Change 'survive termination' to 'survive expiry or termination'."
+    options:
+      - "Use 'expiry or termination'"
+      - "Leave template as is"
+
+  - id: "T3"
+    field: "template_exclusions"
+    rule_id: "R-TMPL-T3"
+    status: "ADVISORY"
+    severity: "low"
+    section: "Section 2"
+    reason: "Template does not include standard exclusions (publicly known, already known, independently developed, or lawfully received from a third party)."
+    suggestion: "Flag for legal review before execution."
+
+  - id: "T4"
+    field: "template_boilerplate"
+    rule_id: "R-TMPL-T4"
+    status: "ADVISORY"
+    severity: "low"
+    section: "Section 6"
+    reason: "Template omits return/destruction of Confidential Information, injunctive remedies, and dispute forum."
+    suggestion: "Flag for legal review before execution."

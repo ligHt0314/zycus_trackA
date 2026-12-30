@@ -1,0 +1,68 @@
+# Verbatim Mutual NDA template from Zycus_TrackA_Sample_ContractAuthoring.docx
+# with named slots and typographic curly quotes (FIXES.md item 14).
+# Locked text outside {slots} is SHA-256 hashed for FR-20.
+
+is_verbatim_sample_pack: true
+
+title: "MUTUAL NON-DISCLOSURE AGREEMENT"
+
+preamble: >-
+  This Mutual Non-Disclosure Agreement (“Agreement”) is entered into as of
+  {effective_date}, by and between {disclosing_party}, and {receiving_party}
+  (each a “Party” and collectively the “Parties”).
+
+mutual_roles_clause: >-
+  Each Party is a “Disclosing Party” when it discloses Confidential Information
+  and a “Receiving Party” when it receives it.
+
+sections:
+  - number: 1
+    heading: "Purpose."
+    body: >-
+      The Parties wish to explore {purpose} (the “Purpose”), and in connection
+      with the Purpose, each Party may disclose certain confidential information
+      to the other.
+
+  - number: 2
+    heading: "Confidential Information."
+    body: >-
+      “Confidential Information” means any non-public information disclosed by one
+      Party to the other, whether orally or in writing, that is designated as
+      confidential or that reasonably should be understood to be confidential
+      given the nature of the information.
+
+  - number: 3
+    heading: "Term."
+    body: >-
+      This Agreement shall remain in effect for {term} from the Effective Date.
+      The obligations of confidentiality shall survive {survival_trigger} for a
+      period of {survival_period}.
+    default_survival_trigger: "termination"
+    accepted_t2_survival_trigger: "expiry or termination"
+
+  - number: 4
+    heading: "Restrictions on Use and Disclosure."
+    body: >-
+      The Receiving Party shall not disclose Confidential Information to any
+      third party without the prior written consent of the Disclosing Party,
+      except as expressly permitted under Section 5.{special_clause_slot}
+
+  - number: 5
+    heading: "Permitted Disclosures."
+    body: >-
+      Confidential Information may be disclosed to the Receiving Party’s
+      employees, officers, and professional advisors who need to know such
+      information for the Purpose, provided they are bound by confidentiality
+      obligations no less protective than this Agreement.
+
+  - number: 6
+    heading: "Governing Law."
+    body: >-
+      This Agreement shall be governed by the laws of {governing_law}, without
+      regard to its conflict of law principles.
+
+  - number: 7
+    heading: "Signatures."
+    body: >-
+      IN WITNESS WHEREOF, the Parties have executed this Agreement as of the
+      Effective Date.
